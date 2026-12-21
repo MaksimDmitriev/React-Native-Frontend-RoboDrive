@@ -12,16 +12,18 @@ npm start
 - **iOS:** install an iOS Simulator runtime in Xcode and press `i` in the Expo terminal.
 - **Physical phone:** open the QR code with an Expo Go version compatible with this project's Expo SDK. Keep the phone and computer on the same Wi-Fi network.
 
-Android and iOS render `App.tsx` and are configured for landscape.
+Android and iOS use the landscape controller with left and right steering on the D-pad, triangle for reverse, and cross for forward. On desktop web, hold W to move forward, A to steer left, S to reverse, and D to steer right. Release the input to stop.
 
-## Watch the robot camera on web
+## Connect to the robot
 
-Start the MJPEG camera service on the Pi. From the `Robot-Backend-RoboDrive` checkout on the Pi, start the backend with `ROBODRIVE_HOST=0.0.0.0 python3 server.py`. Connect your computer to the robot's network, then use the Pi's IP address to start Expo:
+Start the robot camera service and RoboDrive backend on the Raspberry Pi. On the device running Expo, set the Pi's address before starting or building the app:
 
 ```sh
-EXPO_PUBLIC_ROBODRIVE_URL=http://192.168.1.50:8000 npm run web
+EXPO_PUBLIC_ROBODRIVE_URL=http://192.168.1.50:8000 npm start
 ```
 
-Replace `192.168.1.50` with the Pi's address. The camera view reads `/api/stream.mjpg` from that backend. It defaults to `http://127.0.0.1:8000` for local development. Set the URL before starting Expo or building the web bundle. If the web page is hosted over HTTPS, use an HTTPS backend URL as well so the browser can load the stream.
+The default address is `http://127.0.0.1:8000` for local web development. On phones and emulators, use an address the device can reach. Use an HTTPS backend when deploying the web app over HTTPS. In a native build, the platform's network settings must permit the configured backend URL.
 
-If the camera service goes offline, restart it and use **Reconnect** in the camera view.
+The controller reconnects automatically. Controls become available when the video is live and the configured backend accepts the drive key. To enable driving, set `EXPO_PUBLIC_ROBODRIVE_DRIVE_KEY` before starting Expo, using the same value as `ROBODRIVE_DRIVE_KEY` on the backend. Expo embeds public environment variables in its bundles. Keep builds containing a drive key within the trusted robot network and leave the key unset for camera-only builds.
+
+The web controller uses the backend's MJPEG feed. Android and iOS request JPEG frames from the same camera through the backend.

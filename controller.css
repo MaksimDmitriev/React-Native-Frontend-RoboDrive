@@ -1,0 +1,133 @@
+:root {
+  color-scheme: dark;
+  background: #0c1016;
+  color: #f1f5f9;
+}
+
+body { margin: 0; overflow: auto; }
+
+.controller {
+  box-sizing: border-box;
+  display: grid;
+  gap: 20px;
+  align-self: flex-start;
+  width: 100%;
+  max-width: 1408px;
+  margin: 0 auto;
+  padding: 32px clamp(16px, 4.55vw, 64px) 22px;
+  font: 14px IBMPlexSans_500Medium, system-ui, sans-serif;
+}
+
+.controller-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.controller h1 {
+  margin: 0;
+  font: 28px / 36px IBMPlexSans_600SemiBold, system-ui, sans-serif;
+}
+
+.status {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #151c25;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.status.offline { background: #382b20; color: #f6ce8d; }
+
+.camera {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 248px;
+  aspect-ratio: 1280 / 622;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid #2c3846;
+  border-radius: 14px;
+  background: #151c25;
+}
+
+.camera .camera-status {
+  position: absolute;
+  inset: 13px auto auto 13px;
+  padding-block: 6px;
+  background: #080c11e8;
+}
+
+.feed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.feed-loading { visibility: hidden; }
+
+.camera-message {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 42px 20px 24px;
+  text-align: center;
+  color: #a8b9c7;
+}
+
+.camera-message h2 {
+  margin: 0;
+  color: #f1f5f9;
+  font: clamp(24px, 4vw, 34px) / 1.2 IBMPlexSans_600SemiBold, system-ui, sans-serif;
+}
+
+.camera-message p { margin: 0; }
+
+.camera-message button {
+  padding: 6px 12px;
+  border: 1px solid #2c3846;
+  border-radius: 7px;
+  background: #151c25;
+  color: #f1f5f9;
+  font: inherit;
+  cursor: pointer;
+}
+
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #151c25;
+  color: #a8b9c7;
+}
+
+.keyboard[aria-disabled="true"] { opacity: .65; }
+.mapping { display: flex; align-items: center; gap: 8px; }
+
+.mapping kbd {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #2c3846;
+  border-radius: 7px;
+  color: #f1f5f9;
+  font: 14px IBMPlexSans_600SemiBold, system-ui, sans-serif;
+}
+
+.mapping kbd.held {
+  background: #253342;
+  border-color: #9ceaca;
+}
