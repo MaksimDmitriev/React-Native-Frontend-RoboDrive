@@ -197,7 +197,10 @@ function Camera({ frame, reachable, hadVideo, height }: {
       {!launch && <Status live={!!frame} camera />}
       {!frame && (
         <View style={[styles.message, launch && styles.launchMessage, startingLine && styles.startingMessage]}>
-          <Text style={[styles.messageTitle, startingLine && styles.startingTitle, width < 455 && styles.compactTitle]}>
+          <Text style={[
+            styles.messageTitle, (launch || startingLine) && styles.leftAlignedTitle,
+            startingLine && styles.startingTitle, width < 455 && styles.compactTitle,
+          ]}>
             {launch ? 'Start the robot\nto begin a race' : startingLine ? 'See you at the\nstarting line' : 'Ready to race?'}
           </Text>
           <Text style={[styles.messageBody, width < 455 && styles.compactBody]}>
@@ -303,7 +306,11 @@ const styles = StyleSheet.create({
     position: 'absolute', top: 13, left: 13, paddingVertical: 6, backgroundColor: '#080c11e8',
   },
   message: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 10, padding: 12, paddingBottom: 28 },
-  messageTitle: { color: color.white, fontFamily: 'IBMPlexSans_600SemiBold', fontSize: 34, lineHeight: 44 },
+  messageTitle: {
+    alignSelf: 'stretch', textAlign: 'center', color: color.white,
+    fontFamily: 'IBMPlexSans_600SemiBold', fontSize: 34, lineHeight: 44,
+  },
+  leftAlignedTitle: { textAlign: 'left' },
   messageBody: { color: color.muted, fontFamily: 'IBMPlexSans_500Medium', fontSize: 15, lineHeight: 20 },
   launchMessage: { alignItems: 'flex-start', paddingLeft: 29, paddingTop: 22, paddingBottom: 12 },
   startingMessage: { alignItems: 'flex-start', paddingLeft: 29, width: '53%', paddingBottom: 2, paddingTop: 12 },
